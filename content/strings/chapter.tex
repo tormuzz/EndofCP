@@ -1061,6 +1061,7 @@ string get_shortest_non_appearing(const string& s) {
 \subHeading{Substring Matches (any substring of p)}
 
 \begin{lstlisting}[language=C++]
+//checks if a portion of s exists in p
 vector<int> get_substring_matches(string s, string p) {
     int n = s.size(), v = 0, l = 0;
     reverse(p.begin(), p.end());
