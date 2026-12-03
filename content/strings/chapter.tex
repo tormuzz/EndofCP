@@ -9,7 +9,7 @@
         minimal_rotation,AC,new_node,id,add_pattern,advance,propagate,SAMNode,build_sam,get_distinct_substrings,get_pattern_frequency,get_kth_distinct_substring,get_shortest_non_appearing,get_substring_matches,get_prefix_matches,get_suffix_matches,get_min_blocks
     },
     emphstyle=\bfseries
-}
+}z
 
 \chapterHeading{Strings}
 
@@ -51,6 +51,7 @@ struct RabinKarpHash {
         hash1.assign(n + 1, 0); hash2.assign(n + 1, 0);
         Rash1.assign(n + 1, 0); Rash2.assign(n + 1, 0);
 
+        // for numeric 10 base sum instead of ascii use (s[i] - '0')
         // forward hash
         for (int i = 0; i < n; i++) {
             hash1[i + 1] = ( (1LL * hash1[i] * BASE1) + s[i] ) % MOD1;
@@ -601,6 +602,7 @@ void kmp(vector<int> lps, string s, string p) {
 // 6. Clear ans after each test case
 
 // Notes:
+// All valid overlaps (prefix == suffix) of s: start at lps[n-1], jump via len = lps[len-1] until 0.
 // KMP: find all occurrences of pattern p in string s
 // LPS[i] = longest proper prefix of p[0..i] which is also suffix
 // Time: O(n+m), n=|s|, m=|p|; Space: O(m + #matches)
@@ -1061,6 +1063,7 @@ string get_shortest_non_appearing(const string& s) {
 \subHeading{Substring Matches (any substring of p)}
 
 \begin{lstlisting}[language=C++]
+//checks if a portion of s exists in p
 vector<int> get_substring_matches(string s, string p) {
     int n = s.size(), v = 0, l = 0;
     reverse(p.begin(), p.end());
